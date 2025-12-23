@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Form</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Contact Form</h1>
+
+  <form action="/form" method="POST">
+    <input type="text" name="name" placeholder="Enter your Name" required>
+    <input type="email" name="email" placeholder="Enter your Email" required>
+    <input type="number" name="mobileno" placeholder="Enter your Mobile Number" required>
+    <textarea name="message" placeholder="Message" required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+
+
+  <a href="/view">
+    <button type="button">View All Submissions</button>
+</a>
+
+</div>
+
+</body>
+</html>

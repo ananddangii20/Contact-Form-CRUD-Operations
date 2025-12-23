@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Contact</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Edit Contact</h1>
+
+  <form action="/update/<%= user._id %>" method="POST">
+    
+    <input 
+      type="text" 
+      name="name" 
+      placeholder="Enter your Name"
+      value="<%= user.name %>" 
+      required
+    >
+
+    <input 
+      type="email" 
+      name="email" 
+      placeholder="Enter your Email"
+      value="<%= user.email %>" 
+      required
+    >
+
+    <input 
+      type="number" 
+      name="mobileno" 
+      placeholder="Enter your Mobile Number"
+      value="<%= user.mobileno %>" 
+      required
+    >
+
+    <textarea 
+      name="message" 
+      placeholder="Message"
+      required
+    ><%= user.msg %></textarea>
+
+    <button type="submit">Update</button>
+  </form>
+
+  <a href="/view">
+    <button type="button">View All Submissions</button>
+  </a>
+
+</div>
+
+</body>
+</html>

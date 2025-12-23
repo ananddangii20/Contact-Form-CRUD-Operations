@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Users</title>
+    <style>
+body{
+  background-color: #f4f6f8; 
+}
+
+table {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+table:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Table Header */
+th {
+    background: linear-gradient(90deg, #007bff, #00bfff);
+    color: #fff;
+    font-weight: bold;
+    padding: 12px;
+    text-align: center;
+    font-size: 1em;
+}
+
+/* Table Body */
+td {
+    padding: 12px;
+    text-align: center;
+    font-size: 0.95em;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Alternating Row Colors */
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+tr:hover {
+    background: #e6f0ff;
+    transition: background 0.3s ease;
+}
+
+/* Action Buttons (Edit/Delete) */
+button.edit-btn, button.delete-btn {
+    padding: 6px 12px;
+    margin: 2px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.edit-btn {
+    background: linear-gradient(90deg, #28a745, #20c997);
+    color: white;
+}
+
+button.edit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+button.delete-btn {
+    background: linear-gradient(90deg, #dc3545, #e4606d);
+    color: white;
+}
+
+button.delete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Back Button */
+#backtohome {
+    display: inline-block;
+    margin: 30px auto;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #007bff, #00bfff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#backtohome:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    th, td {
+        font-size: 0.85em;
+        padding: 8px;
+    } }
+
+    #backtohome {
+    display: inline-block;
+    width: fit-content;   /* 🔑 key line */
+    margin: 30px auto;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #007bff, #00bfff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    }
+
+</style>
+
+</head>
+<body>
+
+<h2 style="text-align:center;">All Contact Form Submissions</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Message</th>
+        <th>Action</th>
+    </tr>
+
+    <% view.forEach(user => { %>
+        <tr>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.mobileno %></td>
+            <td><%= user.msg %></td>
+             <td>
+        <form action="/delete/<%= user._id %>" method="post" style="display:inline;">
+            <button type="submit">Delete</button>
+        </form>
+
+        <a href="/edit/<%= user._id %>"  style="display:inline;">
+            <button type="submit">Edit</button>
+        </>
+    </td>
+        </tr>
+    <% }) %>
+</table>
+
+<a id ="backtohome" href="/form" style="display:block;text-align:center;">← Back to Form</a>
+
+</body>
+</html>
